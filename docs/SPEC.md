@@ -55,7 +55,7 @@ never wiped, at most one notification a day by default.
 **Calm.** Gentle, kind humour and smooth motion: a stickman yawning after a shift, a fly escaping an empty pocket. No drama, nothing that adds stress.
 
 - Item sold: 'ka-ching!' and the item flips through the air
-- Profit goal hit: the stickman surfs a wave of parcels
+- Profit goal hit: Kaos surfs a wave of parcels
 - Unsold for 60 days: the dusty item sneezes
 - Postage logged: the parcel waddles off to the post box
 - Monthly recap: the bar chart grows like a plant
