@@ -7,7 +7,7 @@ test('screens', async ({ page }) => {
   test.skip(!process.env.SCREENS, 'set SCREENS=1 to capture');
   await page.goto('/');
   await page.getByTestId('intro').waitFor();
-  for (let i = 0; i < 3; i++) await page.getByTestId('intro-next').click();
+  await page.getByTestId('intro-skip').click();
   const items: [string, string, string, string | null][] = [['Denim jacket', 'vinted', '5', '22'], ['Nike Air Max', 'ebay', '18', '45'], ['Vintage tee', 'depop', '2', '14'], ['Lamp', 'facebook', '3', null], ['Board game', 'vinted', '4', null]];
   for (const [name, platform, cost, price] of items) {
     await page.goto('/item/new');
