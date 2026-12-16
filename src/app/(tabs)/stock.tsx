@@ -2,10 +2,13 @@ import { router } from 'expo-router';
 import { AdBanner } from '@/kit/ads';
 import { todayKey } from '@/kit/dates';
 import { formatGBP } from '@/kit/money';
+import { spoken } from '@/kit/spoken';
 import { Button, Card, EmptyState, H1, Muted, Row, Screen, Stack, Strong } from '@/kit/ui';
 import { daysListed, DUSTY_DAYS, platformLabel } from '@/domain/resale';
 import { useAddItem } from '@/components/useAddItem';
 import { useItems } from '@/state/items';
+
+const DUSTY_TIP = 'Listed for 2+ months. A price drop or new photos might shift it.';
 
 export default function Stock() {
   const items = useItems((s) => s.items);
@@ -23,16 +26,18 @@ export default function Stock() {
         {unsold.map((i) => {
           const d = daysListed(i, today);
           const dusty = d >= DUSTY_DAYS;
+          const line = `${platformLabel(i.platform)} · paid ${formatGBP(i.cost)}`;
+          const age = d === 0 ? 'listed today' : `${d} ${d === 1 ? 'day' : 'days'}`;
           return (
-            <Card key={i.id} onPress={() => router.push(`/item/${i.id}`)} testID={`stock-${i.name}`} accessibilityLabel={`${i.name}, ${platformLabel(i.platform)}, listed ${d} days${dusty ? ', getting dusty' : ''}`}>
+            <Card key={i.id} onPress={() => router.push(`/item/${i.id}`)} testID={`stock-${i.name}`} accessibilityLabel={spoken(i.name, line, age, dusty && DUSTY_TIP)}>
               <Row style={{ justifyContent: 'space-between' }}>
                 <Stack gap={2} style={{ flex: 1 }}>
                   <Strong>{`${dusty ? '🤧 ' : ''}${i.name}`}</Strong>
-                  <Muted>{`${platformLabel(i.platform)} · paid ${formatGBP(i.cost)}`}</Muted>
+                  <Muted>{line}</Muted>
                 </Stack>
-                <Muted>{d === 0 ? 'listed today' : `${d} ${d === 1 ? 'day' : 'days'}`}</Muted>
+                <Muted>{age}</Muted>
               </Row>
-              {dusty ? <Muted>Listed for 2+ months. A price drop or new photos might shift it.</Muted> : null}
+              {dusty ? <Muted>{DUSTY_TIP}</Muted> : null}
             </Card>
           );
         })}
